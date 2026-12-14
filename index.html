@@ -6,6 +6,7 @@
 <title>Fino all'ultimo centesimo ❤️</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#06283d">
+<meta name="color-scheme" content="light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -17,11 +18,8 @@
     --deep: #06283d; --shadow: 0 1px 2px rgba(13, 36, 51, .05), 0 8px 24px -8px rgba(13, 36, 51, .12);
     --r: 20px; --head: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
   }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #061520; --card: #0c2230; --ink: #e6f0f4; --muted: #8fa7b5; --line: #16344a;
-            --accent: #35c6d8; --accent-2: #7ee3ee; --chip: #10293a; --sun: #ff9f3d; --sun-2: #ffc46b;
-            --shadow: 0 1px 0 rgba(255, 255, 255, .03) inset, 0 10px 30px -12px rgba(0, 0, 0, .6); }
-  }
+  /* tema chiaro fisso, anche col telefono in modalità scura (scelta di Lorenzo) */
+  :root { color-scheme: light; }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   /* clip e non hidden: hidden rende body un contenitore di scroll e la barra sticky smette di restare in alto */
@@ -65,7 +63,6 @@
   nav a:active { transform: scale(.96); }
   nav a.on { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff;
              box-shadow: 0 4px 14px -4px color-mix(in srgb, var(--accent) 70%, transparent); }
-  @media (prefers-color-scheme: dark) { nav a.on { color: #032530; } }
 
   main { max-width: 1100px; margin: 0 auto; padding: 18px 16px 56px; display: grid; gap: 16px;
          grid-template-columns: minmax(0, 1fr); }
@@ -129,19 +126,12 @@
     background: #fff; border: 3px solid var(--accent); box-shadow: 0 2px 8px rgba(0, 0, 0, .25); }
   input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #fff;
     border: 3px solid var(--accent); box-shadow: 0 2px 8px rgba(0, 0, 0, .25); }
-  .avviso { display: inline-block; margin-left: 4px; padding: 1px 8px; border-radius: 999px; font-size: 12px;
+  .avviso { display: block; width: fit-content; margin: -6px 0 14px; padding: 4px 12px; border-radius: 999px; font-size: 12px;
             font-weight: 600; color: #8a2a10; background: #fde3d6; }
-  @media (prefers-color-scheme: dark) { .avviso { color: #ffc2a8; background: #4a2112; } }
   .lamma img { width: 100%; height: auto; display: block; border-radius: 14px; background: #fff; }
-  #gustBox { background: #fff; border-radius: 14px; padding: 6px; }
-  #gustBox .sub { color: #5d6f7b; padding: 0 6px 4px; }
+  #gustBox .sub { margin: 8px 2px 0; }
+  #gustBox .sub:empty { display: none; }
   @media (min-width: 1300px) { .grid3 { grid-template-columns: 1fr 1fr 1fr; } }
-  /* raffiche MOLOCH: l'immagine copre il Centro-Nord (1180x980), ne mostro la Toscana e la legenda */
-  .gust-map, .gust-leg { width: 100%; background-color: #fff; background-repeat: no-repeat; border-radius: 8px; }
-  .gust-map { position: relative; aspect-ratio: 338 / 288; background-size: 349.1% auto; background-position: 48.8% 51.3%; }
-  .gust-leg { aspect-ratio: 760 / 80; background-size: 155.3% auto; background-position: 57.1% 100%; margin-top: 4px; }
-  .gust-pin { position: absolute; left: 51.2%; top: 41.7%; width: 8px; height: 8px; margin: -4px 0 0 -4px;
-              border-radius: 50%; background: #000; box-shadow: 0 0 0 2px #fff; }
   #camCalambrone { aspect-ratio: 16 / 9; background: #000; }
   #vedettaDati { pointer-events: none; }
 
@@ -191,7 +181,6 @@
   .bussola .anello { fill: var(--card); stroke: var(--line); stroke-width: 2; }
   .bussola text { fill: var(--muted); font-size: 11px; font-weight: 700; text-anchor: middle; dominant-baseline: middle; }
   .freccia { fill: var(--accent); transform-origin: 50px 50px; transform-box: view-box; transition: transform .6s; }
-  .freccia .asta { stroke: var(--accent); stroke-width: 5; stroke-linecap: round; fill: none; }
   .cam { width: 100%; height: auto; display: block; border-radius: 14px; }  @media (min-width: 900px) {
     .lv { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 14px; align-items: start; }
     .lv .staz { margin: 0; flex-direction: column; align-items: flex-start; }
@@ -264,9 +253,7 @@
           <text x="50" y="15">N</text><text x="87" y="54">E</text><text x="50" y="93">S</text><text x="13" y="54">O</text>
           <!-- come le stazioni meteo: la punta indica da dove arriva il vento. Disegnata per vento da N, ruotata dei gradi -->
           <g id="lvFreccia" class="freccia">
-            <circle cx="50" cy="76" r="4"/>
-            <path class="asta" d="M50 76 V34"/>
-            <path d="M50 20 L60 38 L50 33 L40 38 Z"/>
+            <path d="M50 18 L67 74 L50 61 L33 74 Z"/>
           </g>
         </svg>
         <div>
@@ -317,9 +304,10 @@
   <section id="lamma" class="lamma">
     <div class="testa">
       <span class="badge"><svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span>
-      <h2>LaMMA · vento e mare costa</h2>
+      <h2 id="lammaTit">LaMMA · vento e mare costa</h2>
     </div>
-    <p class="sub">Run delle <span id="lammaRun">00 UTC</span>. <a href="https://www.lamma.toscana.it/mare/modelli/vento-e-mare-costa.php" target="_blank" rel="noopener">Apri su LaMMA</a></p>
+    <p class="sub">Run delle <span id="lammaRun">00 UTC</span> · <a id="lammaLink" href="https://www.lamma.toscana.it/mare/modelli/vento-e-mare-costa.php" target="_blank" rel="noopener">Apri su LaMMA</a></p>
+    <div id="lammaAvviso"></div>
     <div class="controls">
       <select id="lammaCampo">
         <option value="wind10">Vento 10 m</option>
@@ -343,9 +331,8 @@
       <img id="lammaImg" alt="Mappa LaMMA">
       <img id="lammaImg2" alt="Mappa LaMMA onda">
       <div id="gustBox">
-        <div class="gust-map" id="gustMap" role="img" aria-label="Mappa LaMMA raffiche"><span class="gust-pin" title="Calambrone"></span></div>
-        <div class="gust-leg" id="gustLeg"></div>
-        <p class="sub" id="gustNota" style="margin:6px 0 0"></p>
+        <img id="lammaGust" alt="Mappa LaMMA raffiche">
+        <p class="sub" id="gustNota"></p>
       </div>
     </div>
   </section>
@@ -625,80 +612,103 @@ document.querySelectorAll('[data-wg-model]').forEach(function (el) {
   det.addEventListener('toggle', function () { if (det.open && !box.firstChild) show(); });
 })();
 
-/* ---------- LaMMA ---------- */
+/* ---------- LaMMA ----------
+   Due versioni del modello d'onda WW3:
+   - costa (ww3gnshrecm, fino a 500 m, aree AE Livorno / AD Versilia): corsa 00 UTC, indici 1-61 ogni ora,
+     62-69 ogni 3 h, 70-75 ogni 6 h (fino a +120 h);
+   - 1,5 km (ww3hrecm, aree A Toscana Nord / B Toscana Centro): corse 00 e 12 UTC, indici 1-73 ogni ora (fino a +72 h).
+   Il proxy dice quale usare: la costa se è aggiornata, altrimenti la 1,5 km (la costa è ferma dal 01/12/2026).
+   Le raffiche ci sono solo nella 1,5 km (windgust), quindi il terzo riquadro usa sempre quella. */
 (function () {
-  var MODEL = 'ww3gnshrecm', MAX = 75;
-  // indici 1-61: ogni ora (0-60 h); 62-69: ogni 3 h; 70-75: ogni 6 h
-  function idxToH(i) { return i <= 61 ? i - 1 : (i <= 69 ? 60 + (i - 61) * 3 : 84 + (i - 69) * 6); }
-  // Il run delle 00 UTC esce in mattinata: prima delle 9 UTC vale ancora quello di ieri
-  var now = new Date();
-  var run = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
-  if (now.getUTCHours() < 9) run = new Date(run.getTime() - 86400000);
-  document.getElementById('lammaRun').textContent =
-    '00 UTC del ' + run.toLocaleDateString('it-IT', { day: 'numeric', month: 'numeric' });
+  var M = {
+    costa: { model: 'ww3gnshrecm', max: 75, tit: 'LaMMA · vento e mare costa',
+             link: 'https://www.lamma.toscana.it/mare/modelli/vento-e-mare-costa.php',
+             aree: [['AE', 'Livorno'], ['AD', 'Versilia']],
+             h: function (i) { return i <= 61 ? i - 1 : (i <= 69 ? 60 + (i - 61) * 3 : 84 + (i - 69) * 6); } },
+    hr:    { model: 'ww3hrecm', max: 73, tit: 'LaMMA · vento e mare 1,5 km',
+             link: 'https://www.lamma.toscana.it/mare/modelli/vento-e-mare-hr',
+             aree: [['A', 'Toscana Nord'], ['B', 'Toscana Centro']],
+             h: function (i) { return i - 1; } }
+  };
+  // Prima che risponda il proxy indovino la corsa 1,5 km: la 00 UTC esce verso le 10 UTC, la 12 UTC verso le 21
+  function stimaHr() {
+    var n = new Date(), oggi = Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate());
+    var o = n.getUTCHours();
+    return new Date(o >= 21 ? oggi + 12 * 3600000 : o >= 10 ? oggi : oggi - 12 * 3600000);
+  }
+  var modo = 'hr', run = stimaHr(), hrRun = run;
 
   var campo = document.getElementById('lammaCampo'), area = document.getElementById('lammaArea');
   var step = document.getElementById('lammaStep'), when = document.getElementById('lammaWhen');
   var img = document.getElementById('lammaImg'), img2 = document.getElementById('lammaImg2');
+  var gust = document.getElementById('lammaGust'), nota = document.getElementById('gustNota');
   var bust = Math.floor(Date.now() / 3600000); // cambia una volta l'ora
 
+  function fmtRun(d) {
+    return (d.getUTCHours() < 10 ? '0' : '') + d.getUTCHours() + ' UTC del ' +
+           d.toLocaleDateString('it-IT', { day: 'numeric', month: 'numeric' });
+  }
+  function imposta(nuovo, avviso) {
+    modo = nuovo; var m = M[modo];
+    document.getElementById('lammaTit').textContent = m.tit;
+    document.getElementById('lammaLink').href = m.link;
+    var el = document.getElementById('lammaRun');
+    el.textContent = fmtRun(run);
+    document.getElementById('lammaAvviso').innerHTML = avviso ? '<span class="avviso">' + avviso + '</span>' : '';
+    area.innerHTML = m.aree.map(function (a) { return '<option value="' + a[0] + '">' + a[1] + '</option>'; }).join('');
+    step.max = m.max;
+    step.value = nowIdx();
+    draw();
+  }
   function nowIdx() {
-    var h = (Date.now() - run.getTime()) / 3600000, best = 1, diff = 1e9;
-    for (var i = 1; i <= MAX; i++) { var d = Math.abs(idxToH(i) - h); if (d < diff) { diff = d; best = i; } }
+    var m = M[modo], h = (Date.now() - run.getTime()) / 3600000, best = 1, diff = 1e9;
+    for (var i = 1; i <= m.max; i++) { var d = Math.abs(m.h(i) - h); if (d < diff) { diff = d; best = i; } }
     return best;
   }
-  function url(f, i) { return 'https://www.lamma.toscana.it/models/' + MODEL + '/last/' + f + '.' + area.value + '.' + i + '.png?' + bust; }
-  // Raffiche: modello MOLOCH 1,5 km (atmosfera), corsa delle 06 UTC pubblicata verso le 13 UTC,
-  // mappe orarie da +0 a +66 h (indici 1-67), solo area Centro-Nord
-  var gRun = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 6));
-  if (now.getUTCHours() < 13) gRun = new Date(gRun.getTime() - 86400000);
+  function url(model, f, a, i) { return 'https://www.lamma.toscana.it/models/' + model + '/last/' + f + '.' + a + '.' + i + '.png?' + bust; }
   function drawGust(t) {
-    var j = Math.round((t - gRun) / 3600000) + 1, nota = document.getElementById('gustNota');
-    var mappa = document.getElementById('gustMap'), leg = document.getElementById('gustLeg');
-    if (j < 1 || j > 67) {
-      mappa.style.backgroundImage = 'none'; leg.style.backgroundImage = 'none';
-      nota.textContent = 'Le raffiche LaMMA arrivano a +66 ore dalla corsa delle 06 UTC: per quest\'ora non c\'è la mappa.';
+    var j = Math.round((t - hrRun) / 3600000) + 1;
+    if (j < 1 || j > 73) {
+      gust.removeAttribute('src'); gust.hidden = true;
+      nota.textContent = 'Le raffiche LaMMA arrivano a +72 ore dalla corsa ' + fmtRun(hrRun) + ': per quest\'ora non c\'è la mappa.';
       return;
     }
-    var u = 'url("https://www.lamma.toscana.it/models/mol01ecm/last/gust.z2.' + j + '.png?' + bust + '")';
-    mappa.style.backgroundImage = u; leg.style.backgroundImage = u;
-    nota.textContent = 'Raffica a 10 m, MOLOCH 1,5 km, corsa 06 UTC del ' +
-      gRun.toLocaleDateString('it-IT', { day: 'numeric', month: 'numeric' }) + '. Il punto nero è Calambrone. Numeri blu in legenda = nodi.';
+    gust.hidden = false; nota.textContent = '';
+    // nella 1,5 km uso l'area scelta, con la costa Toscana Nord (è quella che contiene Calambrone)
+    gust.src = url('ww3hrecm', 'windgust', modo === 'hr' ? area.value : 'A', j);
   }
   function draw() {
-    var i = +step.value, t = new Date(run.getTime() + idxToH(i) * 3600000);
+    var m = M[modo], i = +step.value, t = new Date(run.getTime() + m.h(i) * 3600000);
     when.textContent = t.toLocaleString('it-IT', { weekday: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
-    img.src = url(campo.value, i);
-    drawGust(t);
+    img.src = url(m.model, campo.value, area.value, i);
     // seconda mappa: se guardi il vento mostra l'onda, altrimenti il vento
-    img2.src = url(campo.value === 'wind10' ? 'swh' : 'wind10', i);
+    img2.src = url(m.model, campo.value === 'wind10' ? 'swh' : 'wind10', area.value, i);
+    drawGust(t);
   }
   step.addEventListener('input', draw);
   campo.addEventListener('change', draw);
   area.addEventListener('change', draw);
   document.getElementById('lammaPrev').onclick = function () { step.value = Math.max(1, +step.value - 1); draw(); };
-  document.getElementById('lammaNext').onclick = function () { step.value = Math.min(MAX, +step.value + 1); draw(); };
+  document.getElementById('lammaNext').onclick = function () { step.value = Math.min(M[modo].max, +step.value + 1); draw(); };
   document.getElementById('lammaNow').onclick = function () { step.value = nowIdx(); draw(); };
-  step.value = nowIdx();
-  draw();
+  imposta('hr');
 
-  // La corsa vera la sa il proxy (data dell'ultima modifica delle mappe): se LaMMA si ferma lo dico
+  // Il proxy legge le corse vere (daterun.txt) e sceglie la versione
+  function data(s) { return s ? new Date(s.replace(' ', 'T') + ':00Z') : null; }
   fetch('https://muditabrewery.com/windsurf/lamma_onda.php')
     .then(function (r) { return r.json(); })
     .then(function (d) {
-      if (!d.init) return;
-      var vera = new Date(d.init.replace(' ', 'T') + ':00Z');
-      if (isNaN(vera) || vera.getTime() === run.getTime()) return;
-      run = vera;
-      var etichetta = '00 UTC del ' + run.toLocaleDateString('it-IT', { day: 'numeric', month: 'numeric' });
-      var giorni = Math.floor((Date.now() - run.getTime()) / 86400000);
-      var el = document.getElementById('lammaRun');
-      el.textContent = etichetta;
-      if (giorni >= 2) {
-        el.innerHTML = etichetta + ' <span class="avviso">LaMMA non aggiorna da ' + giorni + ' giorni: mappe vecchie</span>';
+      var costa = data(d.init_costa), hr = data(d.init_hr);
+      if (hr) hrRun = hr;
+      if (d.fonte === 'costa' && costa) { run = costa; imposta('costa'); return; }
+      if (hr) run = hr;
+      var avviso = '';
+      if (costa) {
+        var giorni = Math.floor((Date.now() - costa.getTime()) / 86400000);
+        avviso = 'Mappe costa ferme dal ' + costa.toLocaleDateString('it-IT', { day: 'numeric', month: 'numeric' }) +
+                 ' (' + giorni + ' giorni): uso la 1,5 km';
       }
-      step.value = nowIdx();
-      draw();
+      imposta('hr', avviso);
     }).catch(function () {});
 })();
 </script>
